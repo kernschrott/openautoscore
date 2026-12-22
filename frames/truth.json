@@ -1,0 +1,110 @@
+{
+ "_note": "Ground Truth vom User fuer alle 10 Runden (1-6 aus Erkennungsvorschlaegen vom User bestaetigt bzw. korrigiert, 7-10 vom User beschriftet). Zeiten in Sekunden der Simulator-Videos; Wurfreihenfolge unbekannt. Runde 5 hat nur 2 Darts.",
+ "clips": {
+  "20": "cam_left.mkv",
+  "21": "cam_middle.mkv",
+  "22": "cam_right.mkv"
+ },
+ "clip_dir": "../dartscam-sim",
+ "rounds": [
+  {
+   "round": 1,
+   "frame_time_s": 16.0,
+   "takeout_start_s": 16.7,
+   "darts": [
+    "S20",
+    "S20",
+    "S20"
+   ]
+  },
+  {
+   "round": 2,
+   "frame_time_s": 27.9,
+   "takeout_start_s": 28.6,
+   "darts": [
+    "S1",
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "round": 3,
+   "frame_time_s": 40.6,
+   "takeout_start_s": 41.3,
+   "darts": [
+    "S1",
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "round": 4,
+   "frame_time_s": 55.0,
+   "takeout_start_s": 55.7,
+   "darts": [
+    "MISS",
+    "MISS",
+    "S1"
+   ]
+  },
+  {
+   "round": 5,
+   "frame_time_s": 69.2,
+   "takeout_start_s": 69.9,
+   "darts": [
+    "S3",
+    "S3"
+   ]
+  },
+  {
+   "round": 6,
+   "frame_time_s": 82.9,
+   "takeout_start_s": 83.6,
+   "darts": [
+    "MISS",
+    "S20",
+    "S20"
+   ]
+  },
+  {
+   "round": 7,
+   "frame_time_s": 95.1,
+   "takeout_start_s": 95.8,
+   "darts": [
+    "T13",
+    "T20",
+    "S5"
+   ]
+  },
+  {
+   "round": 8,
+   "frame_time_s": 107.8,
+   "takeout_start_s": 108.5,
+   "darts": [
+    "MISS",
+    "S9",
+    "T9"
+   ]
+  },
+  {
+   "round": 9,
+   "frame_time_s": 119.5,
+   "takeout_start_s": 120.2,
+   "darts": [
+    "S16",
+    "S10",
+    "S10"
+   ]
+  },
+  {
+   "round": 10,
+   "frame_time_s": 132.0,
+   "takeout_start_s": 132.7,
+   "darts": [
+    "T20",
+    "T20",
+    "S9"
+   ]
+  }
+ ]
+}

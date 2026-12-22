@@ -1,0 +1,71 @@
+/* Cyberpunk: Neon (Magenta/Cyan/Gelb) auf Nachtblau, schmale Display-Schrift, Leuchten, Scanlines.
+   Gilt für alle Seiten, das eigene Layout nur im Live-Scoreboard. Schrift: nur Systemschriften
+   (Bahnschrift unter Windows, Ubuntu Condensed am Dart-PC). Eine eigene Schrift (z.B. Orbitron, OFL)
+   könnte lokal unter public/fonts/ dazukommen, kein CDN (Dart-PC offline). */
+:root[data-theme='cyberpunk'] {
+  color-scheme: dark;
+  --bg: #07060f;
+  --surface: #0f0c1f;
+  --surface-alt: #18122f;
+  --border: #3a2266;
+  --text: #e6f6ff;
+  --text-muted: #8b80b8;
+  --accent: #00f0ff;
+  --accent-soft: rgba(0, 240, 255, 0.13);
+  --success: #3dff9a;
+  --info: #00b3ff;
+  --danger: #ff2a6d;
+  --warning: #f9f002;
+
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+
+  /* Seiten-Identität: dunkle Verläufe mit Neon-Stich, weiße Schrift bleibt lesbar */
+  --side-gradient-1: linear-gradient(135deg, #8a0f5c, #3d0b5e);
+  --side-gradient-2: linear-gradient(135deg, #006b80, #0b2f5e);
+  --side-gradient-3: linear-gradient(135deg, #7a6a00, #5e2a0b);
+  --side-gradient-4: linear-gradient(135deg, #4b1fa3, #1b0b5e);
+  --cta-gradient: linear-gradient(135deg, #ff2a6d, #f9f002);
+  --series-1: #ff2a6d;
+  --series-2: #00f0ff;
+  --series-3: #f9f002;
+  --series-4: #a46bff;
+  /* Neon-Farbe je Seite für Rahmen und Zahlen im Cyberpunk-Layout */
+  --neon-1: #ff2a6d;
+  --neon-2: #00f0ff;
+  --neon-3: #f9f002;
+  --neon-4: #a46bff;
+
+  --board-dark: #0b0918;
+  --board-light: #171233;
+  --board-red: #8f1745;
+  --board-green: #005f6b;
+  --board-wire: #00f0ff;
+  --board-backdrop: #05040c;
+  --board-number: #00f0ff;
+  --board-marker: #f9f002;
+  --board-marker-text: #07060f;
+
+  --font-body: 'Bahnschrift', 'Ubuntu Condensed', 'Roboto Condensed', 'DejaVu Sans Condensed', 'Arial Narrow',
+    system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-digits: var(--font-body);
+  --glow: 0 0 0.12em rgba(0, 240, 255, 0.9), 0 0 0.6em rgba(0, 240, 255, 0.45);
+  --seg-glow: drop-shadow(0 0 0.08em currentColor);
+  --seg-off: 0.06;
+  --on-strong: #07060f;
+
+  /* Leichter Farbschimmer von oben statt flachem Hintergrund */
+  background: radial-gradient(ellipse 120% 60% at 50% -10%, #2a0c4f 0%, var(--bg) 60%) fixed, var(--bg);
+}
+
+/* Scanlines über der ganzen Seite: ein Element, reines CSS, fängt keine Klicks ab. */
+:root[data-theme='cyberpunk'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+}

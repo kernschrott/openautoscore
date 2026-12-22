@@ -1,0 +1,91 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.wreathWrap {
+  position: relative;
+  width: 12rem;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Gleiche Optik wie der BUST-Stempel im Scoreboard, in Gold auf dem Kranz */
+.stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  max-width: 14.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #d4af37;
+  border: 0.25rem solid #d4af37;
+  border-radius: 6px;
+  padding: 0.05rem 0.6rem;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  animation: stampIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.achievement {
+  margin-top: 0.6rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #b8860b, #facc15 50%, #b8860b);
+  color: #1a1a1f;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  animation: fadeIn 0.4s ease-out 0.9s backwards;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stampIn {
+  0% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(2.4);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+    opacity: 1;
+  }
+}

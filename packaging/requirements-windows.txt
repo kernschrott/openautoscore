@@ -1,0 +1,18 @@
+# Abhaengigkeiten fuer den Windows-Build (build_windows.ps1). Versionen wie auf dem Entwicklungsrechner getestet.
+# Windows-Wheels dieser Versionen sind nicht geprueft: scheitert die Installation, hier anpassen.
+opencv-python-headless==5.0.0.93
+numpy==2.4.6
+aiohttp==3.14.3
+
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+websockets==17.2
+sqlalchemy==2.1.3
+
+# nur Windows: Kameranamen (DirectShow), Tray-Icon
+pygrabber>=0.2
+comtypes>=1.4
+pystray>=0.19
+pillow>=10
+
+pyinstaller>=6.10

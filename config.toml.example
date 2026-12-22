@@ -1,0 +1,25 @@
+# openautoscore: Kameras und Dienst.
+# id          Kennung der Kamera (Dateiname des Referenzbilds: frames/empty/cam<id>.jpg, Schluessel in truth.json)
+# device      V4L2-Geraet, das der Live-Modus liest (by-path = fester USB-Port; /dev/videoN kann sich beim Neustart aendern)
+# label20     ungefaehre Bildposition (x, y) der aufgedruckten "20" im Referenzbild; legt die Drehung der
+#             Kalibrierung fest. Mit scripts/setup_cameras.py pruefen und bei Bedarf anpassen.
+port = 3278
+empty_dir = "frames/empty"
+
+[[cameras]]
+id = 20
+name = "Links"
+device = "/dev/v4l/by-path/pci-0000:00:15.0-usb-0:1.1:1.0-video-index0"
+label20 = [310, 335]
+
+[[cameras]]
+id = 21
+name = "Mitte"
+device = "/dev/v4l/by-path/pci-0000:00:15.0-usb-0:1.3:1.0-video-index0"
+label20 = [830, 238]
+
+[[cameras]]
+id = 22
+name = "Rechts"
+device = "/dev/v4l/by-path/pci-0000:00:15.0-usb-0:1.4:1.0-video-index0"
+label20 = [1000, 632]

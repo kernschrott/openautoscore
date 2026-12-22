@@ -1,0 +1,38 @@
+.toast {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.stamp {
+  display: inline-block;
+  line-height: 1.1;
+  /* Je mehr Zeichen, desto kleiner: ~0.78em pro Zeichen plus Innenabstand/Rahmen
+     muss in ~85 % der Fensterbreite passen. */
+  font-size: min(clamp(5rem, 16vw, 11rem), calc(85vw / (var(--chars, 3) * 0.78 + 1.4)));
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--danger);
+  background: var(--bg, transparent);
+  border: clamp(0.5rem, 1.6vw, 1.2rem) solid var(--danger);
+  border-radius: 24px;
+  padding: 0.15em 0.5em;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+  animation: dropIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dropIn {
+  0% {
+    transform: rotate(-8deg) scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(-8deg) scale(1);
+    opacity: 1;
+  }
+}

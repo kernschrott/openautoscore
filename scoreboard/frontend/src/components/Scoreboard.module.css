@@ -1,0 +1,561 @@
+.board {
+  display: grid;
+  gap: 1rem;
+}
+
+.player {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.player.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+
+.teamMembers {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: -0.35rem 0 0.5rem;
+}
+
+.remainingWrap {
+  position: relative;
+}
+
+.remaining {
+  font-family: var(--font-digits);
+  text-shadow: var(--glow);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.15s;
+}
+
+/* Cricket: the marks table below carries the game, so the total stays
+   smaller than an x01 remaining score to fit everything on one screen. */
+.cricketPoints {
+  font-size: 2.5rem;
+}
+
+.remainingDimmed {
+  opacity: 0.25;
+}
+
+.bustStamp,
+.bustStampBig {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  font-weight: 900;
+  color: var(--danger);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Bleibender Stempel auf dem Restwert: erscheint, sobald der große verschwindet. */
+.bustStamp {
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  border: 0.25rem solid var(--danger);
+  border-radius: 6px;
+  padding: 0.05rem 0.6rem;
+  animation: stampIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s backwards;
+}
+
+/* Wie der Wert-Toast (DartToast): groß, mittig im Bild - schrumpft nach 1,5 s
+   auf den kleinen Stempel auf dem Restwert zusammen. */
+.bustStampBig {
+  position: fixed;
+  z-index: 50;
+  font-size: min(clamp(5rem, 16vw, 11rem), calc(85vw / (4 * 0.78 + 1.4)));
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  background: var(--bg);
+  border: clamp(0.5rem, 1.6vw, 1.2rem) solid var(--danger);
+  border-radius: 24px;
+  padding: 0.15em 0.5em;
+  animation: bustBig 1.8s ease-in forwards;
+}
+
+@keyframes bustBig {
+  0% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(2.4);
+    opacity: 0;
+  }
+  14% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+    opacity: 1;
+  }
+  83% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes stampIn {
+  0% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(2.4);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Feste Mindesthöhe für bis zu 3 Checkout-Badges: sonst ändert die Karte ihre
+   Höhe, wenn mit jedem Dart Badges dazukommen oder wegfallen. */
+.scoreRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 4.75rem;
+}
+
+.checkoutBadges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.checkoutBadge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.throws {
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.throwsLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+
+.dartsRow {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* One pill badge per dart slot: segment big, points below (x01). Sized
+   for reading from the oche and tapping to correct (>= 48px target). */
+.dart {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: var(--space-2) var(--space-5);
+  min-width: 6.5rem;
+  min-height: 4.5rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+
+.dartSegment {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dartValue {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dart:hover {
+  border-color: var(--accent);
+}
+
+.dartOverridden {
+  box-shadow: 0 0 0 2px var(--success);
+}
+
+.dartIgnored {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.dartEmpty {
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+}
+
+.dartEmpty:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.legLabel {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.takeoutBanner {
+  text-align: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 0.35rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Undo (#43): Korrektur einer zurückgenommenen Aufnahme läuft. */
+.undoBanner {
+  text-align: center;
+  background: color-mix(in srgb, var(--info) 18%, transparent);
+  color: var(--text);
+  border: 1px solid var(--info);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Bestätigen ist hier der nächste Schritt: groß statt dezent (Touch-Ziel ~48px). */
+.commitBtn.commitBtnStrong {
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  border: none;
+  background: var(--cta-gradient);
+  color: var(--on-strong);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.commitRow {
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* Selten gebraucht (Fallback): klein und zurückhaltend. */
+.commitBtn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.commitBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.commitBtn:not(:disabled):hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.commitError {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
+.openHint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: -0.35rem 0 0.5rem;
+}
+
+.throwsLayout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.boardHint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: var(--space-3) 0 0;
+}
+
+/* Summe der Aufnahme: gleiche Größe wie ein Dart-Slot, Akzentrahmen, Zahl groß. */
+.visitSum {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 6.5rem;
+  min-height: 4.5rem;
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.visitSumLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.visitSumValue {
+  font-family: var(--font-digits);
+  text-shadow: var(--glow);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.visitSumBust {
+  border-color: var(--danger);
+}
+
+.visitSumBust .visitSumLabel,
+.visitSumBust .visitSumValue {
+  color: var(--danger);
+}
+
+/* Wrapper um die Dartscheibe: Bezugspunkt für den Takeout-Stempel. */
+.boardWrap {
+  position: relative;
+  width: 100%;
+  max-width: min(19rem, 40vh);
+  flex-shrink: 0;
+}
+
+/* Umschalter Zoom auf Treffer / ganze Scheibe, unter der Scheibe. */
+.zoomBtn {
+  display: block;
+  margin: var(--space-2) auto 0;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zoomBtnHidden {
+  visibility: hidden;
+}
+
+.zoomBtn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Takeout aktiv: gelber Stempel mittig auf der Dartscheibe, spielt einmal ab
+   und verschwindet nach ca. 1,5 s wieder. */
+.takeoutStamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: var(--warning);
+  background: var(--bg);
+  border: 0.2rem solid var(--warning);
+  border-radius: 10px;
+  padding: 0.1em 0.5em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: bustBig 1.8s ease-in forwards;
+}
+
+/* --- Duell-Layout (x01, zwei Seiten): Karte | Scheibe | Karte, Wurfleiste oben --- */
+.duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.duelBoard {
+  display: flex;
+  justify-content: center;
+  width: min(21rem, 46vh);
+}
+
+/* Die Scheibe darf hier größer sein als die 19rem der gestapelten Ansicht. */
+.duelBoard svg,
+.duelBoard .boardWrap {
+  max-width: none;
+}
+
+.throwBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.throwBar .throwsLabel {
+  margin: 0;
+}
+
+/* Inaktive Karte bleibt neutral, die aktive trägt den Seiten-Verlauf (wie im Referenz-Scoreboard). */
+.duelCard {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border-width: 1px;
+}
+
+.duelActive {
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.35);
+}
+
+.duelActive .name,
+.duelActive .meta,
+.duelActive .teamMembers,
+.duelActive .openHint {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.duelActive .checkoutBadge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.identity {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+}
+
+.duelCard .remaining {
+  font-size: 4.6rem;
+}
+
+/* Gewonnene Legs/Sets in der Meta-Zeile: Beschriftung + Punkte (gewonnen = gefüllt). */
+.tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tallyLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tallyDots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.tallyDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.tallyDotWon {
+  background: var(--accent);
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.duelActive .tallyDotWon {
+  background: #fff;
+  border-color: #fff;
+}
+
+@media (max-width: 52rem) {
+  .duel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .duelBoard {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .duelCard .remaining {
+    font-size: 3.2rem;
+  }
+}

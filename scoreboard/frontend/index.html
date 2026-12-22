@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0B0B0B" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenAutoScore Live</title>
+    <script>
+      // Theme vor dem ersten Render setzen (kein Aufblitzen)
+      try {
+        var t = localStorage.getItem('theme')
+        // dieselben Ids wie THEME_IDS in src/hooks/useTheme.ts
+        if (['dark', 'light', 'retro', 'cyberpunk'].indexOf(t) < 0) {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

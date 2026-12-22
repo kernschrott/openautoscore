@@ -1,0 +1,284 @@
+/* Retro-Anzeigetafel. Regeln für gemeinsame Bausteine (parts.tsx) stehen unter .root, damit sie
+   die Standard-Stile aus Scoreboard.module.css sicher überschreiben. */
+.root {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+.headDigits {
+  font-size: 1.3rem;
+  color: var(--text);
+  margin-left: var(--space-1);
+}
+
+.rules {
+  margin-left: auto;
+}
+
+/* Tafel links, Wurfbereich rechts; schmal untereinander. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+@media (max-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 var(--space-2);
+}
+
+.table th {
+  padding: 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.table th.left {
+  text-align: left;
+}
+
+.row td {
+  padding: var(--space-2);
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.row td:first-child {
+  border-left: 2px solid var(--border);
+}
+
+.row td:last-child {
+  border-right: 2px solid var(--border);
+}
+
+/* Seite am Zug: Rahmen leuchtet, Pfeil brennt dauerhaft (Blinken lenkt beim Werfen ab, #48). */
+.active td {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+  box-shadow: 0 0 0.6rem -0.2rem var(--accent);
+}
+
+.turn {
+  width: 1.5rem;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.nameCell {
+  text-align: left !important;
+}
+
+.name {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: var(--glow);
+  overflow-wrap: anywhere;
+}
+
+.sub {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.lamp {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 0 var(--space-1);
+  border: 1px solid currentColor;
+  color: var(--warning);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.lampBust {
+  color: var(--danger);
+  animation: blink 0.6s steps(2, start) infinite;
+}
+
+.small {
+  font-size: 1.6rem;
+}
+
+.rest {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.dim {
+  opacity: 0.35;
+}
+
+.avg {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.route {
+  text-align: left !important;
+  color: var(--success);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.throwColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+
+.visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.sum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--accent);
+  background: var(--bg);
+}
+
+.sumLabel {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+.sumDigits {
+  font-size: 2.2rem;
+}
+
+.sumBust {
+  border-color: var(--danger);
+  color: var(--danger);
+  --seg-glow: drop-shadow(0 0 0.06em rgba(255, 59, 47, 0.8));
+}
+
+/* --- gemeinsame Bausteine (parts.tsx) im Retro-Look --- */
+.root .throwsLabel {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+.root .dartsRow {
+  gap: var(--space-2);
+}
+
+.root .dart {
+  min-width: 4.6rem;
+  min-height: 3.6rem;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  font-family: var(--font-body);
+}
+
+.root .dart:hover {
+  border-color: var(--accent);
+}
+
+.root .dartSegment {
+  font-size: 1.4rem;
+  text-shadow: var(--glow);
+}
+
+.root .dartValue {
+  color: var(--text-muted);
+}
+
+.root .dartEmpty {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.root .dartOverridden {
+  box-shadow: none;
+  border-color: var(--success);
+}
+
+.root .zoomBtn,
+.root .commitBtn {
+  border-radius: 0;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.root .takeoutBanner {
+  border: 2px solid var(--warning);
+  border-radius: 0;
+  background: transparent;
+  color: var(--warning);
+  letter-spacing: 0.08em;
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+.root .takeoutStamp {
+  border-radius: 0;
+  font-family: var(--font-body);
+}
+
+.root .boardHint {
+  text-transform: none;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lampBust,
+  .root .takeoutBanner {
+    animation: none;
+  }
+}

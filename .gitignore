@@ -1,0 +1,70 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Test / coverage / tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDEs / editors
+.idea/
+.vscode/
+*.swp
+
+# macOS
+.DS_Store
+
+# Kamera-Daten (gross)
+frames/clips/
+frames/keyframes/
+frames/proposals/
+calibration_check/
+frames/live/
+
+# Referenzbilder des leeren Boards (kameraspezifisch, lokal)
+frames/empty/
+
+# Windows-Installer
+packaging/Output/
+.venv-win/
+config.toml
+
+# Lokales, darf nie veroeffentlicht werden
+CLAUDE.local.md
+.claude/settings.local.json
+calibration.json
+*.db
+*.db-*
+*.sqlite*
+*.mkv
+*.mp4
+*.avi

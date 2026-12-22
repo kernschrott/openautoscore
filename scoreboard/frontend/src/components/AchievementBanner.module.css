@@ -1,0 +1,112 @@
+.banner {
+  position: absolute;
+  top: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.35);
+  animation: bannerIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.legendary {
+  background: linear-gradient(135deg, #b8860b, #facc15 50%, #b8860b);
+  color: #1a1a1f;
+}
+
+.epic {
+  background: linear-gradient(135deg, #c026d3, #7c3aed);
+}
+
+.high {
+  background: linear-gradient(135deg, #ec4899, #f97316);
+}
+
+.ton {
+  background: linear-gradient(135deg, #0d9488, #16a34a);
+}
+
+.fun {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* No Score: gleiche Optik wie der BUST-Stempel im Scoreboard */
+.stamp {
+  padding: 0.05rem 0.9rem;
+  border: 0.25rem solid var(--danger);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  color: var(--danger);
+  box-shadow: none;
+  transform: translateX(-50%) rotate(-14deg);
+  animation: stampIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stamp .headline {
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.stamp .caption {
+  margin-top: 0;
+  font-size: 0.7rem;
+}
+
+.headline {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.legendary .headline {
+  font-size: 4.5rem;
+}
+
+.fun .headline {
+  font-size: 2.2rem;
+}
+
+.caption {
+  margin-top: var(--space-1);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+@keyframes bannerIn {
+  0% {
+    transform: translateX(-50%) scale(0.3) rotate(-6deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes stampIn {
+  0% {
+    transform: translateX(-50%) rotate(-14deg) scale(2.4);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) rotate(-14deg) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) rotate(-14deg) scale(1);
+    opacity: 1;
+  }
+}

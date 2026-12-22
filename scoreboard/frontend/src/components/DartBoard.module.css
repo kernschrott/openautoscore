@@ -1,0 +1,159 @@
+/* Scheibenfarben: Tokens --board-* in index.css (Standard wie eine echte Scheibe, Themes ändern sie). */
+.board {
+  width: 100%;
+  max-width: min(19rem, 40vh);
+  height: auto;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Zoom auf die Treffer: gleitet weich (Ursprung 0/0 = Scheibenmitte). */
+.zoom {
+  transition: transform 0.35s ease;
+}
+
+.backdrop {
+  fill: var(--board-backdrop);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.innerEven,
+.outerEven {
+  fill: var(--board-dark);
+}
+
+.innerOdd,
+.outerOdd {
+  fill: var(--board-light);
+}
+
+.tripleEven,
+.doubleEven {
+  fill: var(--board-red);
+}
+
+.tripleOdd,
+.doubleOdd {
+  fill: var(--board-green);
+}
+
+.innerEven,
+.innerOdd,
+.outerEven,
+.outerOdd,
+.tripleEven,
+.tripleOdd,
+.doubleEven,
+.doubleOdd {
+  stroke: var(--board-wire);
+  stroke-width: 0.4;
+}
+
+.outerBull {
+  fill: var(--board-green);
+  stroke: var(--board-wire);
+  stroke-width: 0.4;
+}
+
+.bull {
+  fill: var(--board-red);
+  stroke: var(--board-wire);
+  stroke-width: 0.4;
+}
+
+.number {
+  fill: var(--board-number);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.dart circle {
+  fill: var(--board-marker);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.dartLabel {
+  fill: var(--board-marker-text);
+  font-size: 8.5px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.dartApprox circle {
+  fill: rgba(255, 255, 255, 0.6);
+  stroke-dasharray: 5 4;
+}
+
+.dartIgnored {
+  opacity: 0.4;
+}
+
+.dartLatest circle {
+  stroke-width: 4;
+}
+
+.clickable {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.dart {
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+/* Ziehbarer Marker: kein Scrollen/Zoomen des Browsers beim Anfassen. */
+.dartMovable {
+  touch-action: none;
+  cursor: grab;
+}
+
+.dartDragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.dartDragging circle:not(.dartHit) {
+  stroke: var(--danger);
+  stroke-width: 4;
+}
+
+.dartHit {
+  fill: transparent !important;
+  stroke: none !important;
+}
+
+/* Zielfeld beim Ziehen, über dem Marker. */
+.dragLabel {
+  fill: var(--board-marker);
+  stroke: var(--board-marker-text);
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.dartManual circle {
+  stroke: var(--success);
+}
+
+.dartSelected circle {
+  stroke: var(--danger);
+  stroke-width: 4;
+}
+
+/* Takeout aktiv: gelber Rahmen um die Scheibe. */
+.takeoutRing {
+  fill: none;
+  stroke: var(--warning);
+  stroke-width: 5;
+  pointer-events: none;
+}

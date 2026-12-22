@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+websockets
+sqlalchemy>=2.0

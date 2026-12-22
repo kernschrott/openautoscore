@@ -1,0 +1,439 @@
+/* Cyberpunk-Layout. Regeln für gemeinsame Bausteine (parts.tsx) stehen unter .root, damit sie die
+   Standard-Stile aus Scoreboard.module.css sicher überschreiben. Effekte nur per CSS; das einzige
+   filter (drop-shadow) sitzt auf dem aktiven Panel. */
+.root {
+  --cut: 1.1rem; /* Abschrägung der Ecken */
+  font-family: var(--font-body);
+}
+
+/* --- HUD-Kopf --- */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.14), transparent 70%);
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hud b {
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.hudKey {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.hudRules {
+  color: var(--text-muted);
+}
+
+.hudTurn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pulse {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--danger);
+  box-shadow: 0 0 0.5rem var(--danger);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* --- Anordnung --- */
+.duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(21rem, 46vh);
+}
+
+.center .boardWrap,
+.center svg {
+  max-width: none;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+@media (max-width: 52rem) {
+  .duel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+}
+
+/* --- Panel: Rahmen = äußere Fläche in Neon, innen die Karte, beide mit abgeschrägten Ecken --- */
+.panelWrap {
+  min-width: 0;
+}
+
+.panelActive {
+  filter: drop-shadow(0 0 0.55rem var(--neon));
+}
+
+.panel {
+  padding: 2px;
+  background: var(--border);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+.panelActive .panel {
+  background: var(--neon);
+}
+
+.panelInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--neon) 10%, transparent), transparent 55%),
+    var(--surface);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 0 var(--space-1);
+  background: var(--neon);
+  color: var(--on-strong);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.live {
+  margin-left: auto;
+  color: var(--neon);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.scoreLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.remaining {
+  position: relative;
+  color: var(--neon);
+  font-family: var(--font-digits);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 0.1em var(--neon), 0 0 0.5em color-mix(in srgb, var(--neon) 45%, transparent);
+  opacity: 0.6;
+}
+
+.panelActive .remaining {
+  opacity: 1;
+}
+
+.remainingBig {
+  font-size: 5rem;
+}
+
+@media (max-width: 52rem) {
+  .remainingBig {
+    font-size: 3.4rem;
+  }
+}
+
+.bust {
+  padding: 0 var(--space-2);
+  background: var(--danger);
+  color: var(--on-strong);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  transform: skewX(-12deg);
+}
+
+.routeLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-height: 1.6rem;
+}
+
+.chip {
+  padding: 0.05rem var(--space-2);
+  border: 1px solid var(--neon);
+  color: var(--neon);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transform: skewX(-12deg);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.stats b {
+  color: var(--text);
+}
+
+/* --- Aufnahme: Darts + Summe --- */
+.visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.sum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 5rem;
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--warning);
+  clip-path: polygon(0.6rem 0, 100% 0, 100% calc(100% - 0.6rem), calc(100% - 0.6rem) 100%, 0 100%, 0 0.6rem);
+}
+
+.sumLabel {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.sumValue {
+  position: relative;
+  color: var(--warning);
+  font-family: var(--font-digits);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 0.12em var(--warning), 0 0 0.5em rgba(249, 240, 2, 0.4);
+}
+
+.sumBust {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.sumBust .sumValue {
+  color: var(--danger);
+  text-shadow: 0 0 0.12em var(--danger);
+}
+
+/* --- Glitch (BUST): zwei versetzte Kopien des Textes in Cyan/Magenta, zerhackt per clip-path --- */
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: var(--neon-2);
+  animation: glitchA 0.9s steps(2, end) infinite;
+}
+
+.glitch::after {
+  color: var(--neon-1);
+  animation: glitchB 1.3s steps(2, end) infinite;
+}
+
+/* --- gemeinsame Bausteine (parts.tsx) im Cyberpunk-Look --- */
+.root .throwsLabel {
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.root .dartsRow {
+  gap: var(--space-2);
+}
+
+.root .dart {
+  min-width: 4.8rem;
+  min-height: 3.8rem;
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-radius: 0;
+  background: var(--surface-alt);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  clip-path: polygon(0.6rem 0, 100% 0, 100% calc(100% - 0.6rem), calc(100% - 0.6rem) 100%, 0 100%, 0 0.6rem);
+  font-family: var(--font-body);
+}
+
+.root .dart:hover {
+  background: var(--accent-soft);
+}
+
+.root .dartSegment {
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-shadow: var(--glow);
+}
+
+.root .dartValue {
+  color: var(--warning);
+}
+
+.root .dartEmpty {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text-muted);
+}
+
+.root .dartOverridden {
+  box-shadow: inset 0 0 0 2px var(--success);
+}
+
+.root .zoomBtn,
+.root .commitBtn {
+  border-radius: 0;
+  font-family: var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.root .takeoutBanner {
+  border-radius: 0;
+  border-left: 3px solid var(--warning);
+  background: linear-gradient(90deg, rgba(249, 240, 2, 0.16), transparent 80%);
+  color: var(--warning);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.root .takeoutStamp {
+  border-radius: 0;
+  font-family: var(--font-body);
+  letter-spacing: 0.2em;
+  transform-origin: center;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes glitchA {
+  0% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(-0.04em, 0);
+  }
+  50% {
+    clip-path: inset(55% 0 20% 0);
+    transform: translate(0.05em, 0);
+  }
+  100% {
+    clip-path: inset(30% 0 45% 0);
+    transform: translate(-0.03em, 0);
+  }
+}
+
+@keyframes glitchB {
+  0% {
+    clip-path: inset(65% 0 5% 0);
+    transform: translate(0.04em, 0);
+  }
+  50% {
+    clip-path: inset(5% 0 70% 0);
+    transform: translate(-0.05em, 0);
+  }
+  100% {
+    clip-path: inset(40% 0 35% 0);
+    transform: translate(0.03em, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .live,
+  .glitch::before,
+  .glitch::after {
+    animation: none;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    display: none;
+  }
+}

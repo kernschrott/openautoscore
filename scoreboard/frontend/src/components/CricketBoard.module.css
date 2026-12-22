@@ -1,0 +1,72 @@
+.wrap {
+  overflow-x: auto;
+  margin: var(--space-4) 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.cornerCell {
+  width: 5rem;
+}
+
+.sideHead {
+  padding: var(--space-2) var(--space-3);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+.targetLabel {
+  padding: var(--space-2) var(--space-3);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.markCell {
+  padding: var(--space-2) var(--space-3);
+  height: 3.25rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  min-width: 4rem;
+}
+
+.closed {
+  color: var(--accent);
+}
+
+.activeCol {
+  background: var(--accent-soft);
+}
+
+/* Closed by every side - no more points possible on this number. */
+.deadRow {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+}
+
+.deadRow .targetLabel,
+.deadRow .markCell {
+  color: var(--danger);
+}
+
+.deadRow .targetLabel {
+  text-decoration: line-through;
+}
+
+.pointsCell {
+  padding: var(--space-2);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}

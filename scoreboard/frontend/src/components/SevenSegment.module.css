@@ -1,0 +1,18 @@
+.display {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  vertical-align: middle;
+  overflow: visible;
+  /* Leuchten über das Theme (--seg-glow), ein Filter je Anzeige statt je Segment (Leistung). */
+  filter: var(--seg-glow, none);
+}
+
+.on {
+  fill: currentColor;
+}
+
+.off {
+  fill: currentColor;
+  opacity: var(--seg-off, 0.07);
+}

@@ -1,0 +1,23 @@
+# openautoscore: Kameras und Dienst (Vorlage fuer den Windows-Installer).
+# Nichts davon muss von Hand geaendert werden: Kameras und Zuordnung stellt man im Browser auf der Seite
+# "Kalibrierung" ein; das Programm schreibt sie hierher. Die Drehung der Kamera (wo die 20 liegt) erkennt es selbst.
+port = 3278
+empty_dir = "frames/empty"
+
+# device "win:#N": Kamera Nummer N von Windows, bis sie im Browser ausgewaehlt wird (dann steht hier der Kameraname).
+# label20 (optional): ungefaehre Bildposition der aufgedruckten "20"; nur als Rueckfall, wenn die automatische
+# Erkennung der Drehung scheitert (im Browser per Klick auf die 20 setzen).
+[[cameras]]
+id = 20
+name = "Links"
+device = "win:#0"
+
+[[cameras]]
+id = 21
+name = "Mitte"
+device = "win:#1"
+
+[[cameras]]
+id = 22
+name = "Rechts"
+device = "win:#2"

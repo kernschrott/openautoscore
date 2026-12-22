@@ -1,0 +1,51 @@
+/* Retro: LED-Anzeigetafel. Amber auf Schwarz, Monospace, kantige Ecken, 7-Segment-Ziffern im Layout.
+   Gilt für alle Seiten (Menü, Spieler, Statistik ...), das eigene Layout nur im Live-Scoreboard. */
+:root[data-theme='retro'] {
+  color-scheme: dark;
+  --bg: #090806;
+  --surface: #13110c;
+  --surface-alt: #1c1911;
+  --border: #3d3420;
+  --text: #ffb000;
+  --text-muted: #a37a2c;
+  --accent: #ffb000;
+  --accent-soft: rgba(255, 176, 0, 0.14);
+  --success: #7dff52;
+  --info: #45c8ff;
+  --danger: #ff3b2f;
+  --warning: #ffe14d;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+
+  /* Seiten-Identität: dunkle Tafel-Töne statt bunter Verläufe, bleiben unterscheidbar */
+  --side-gradient-1: linear-gradient(135deg, #3a2600, #1f1500);
+  --side-gradient-2: linear-gradient(135deg, #10330a, #0a1f06);
+  --side-gradient-3: linear-gradient(135deg, #3a1208, #1f0a04);
+  --side-gradient-4: linear-gradient(135deg, #0a2433, #06161f);
+  --cta-gradient: linear-gradient(135deg, #ffb000, #ff7a00);
+  --series-1: #ffb000;
+  --series-2: #7dff52;
+  --series-3: #ff5a3c;
+  --series-4: #45c8ff;
+
+  /* Scheibe in LED-Optik: dunkel, Ringe in gedämpftem Amber, Drähte leuchten */
+  --board-dark: #0e0c08;
+  --board-light: #1e1a10;
+  --board-red: #8a5a00;
+  --board-green: #4a3200;
+  --board-wire: #ffb000;
+  --board-backdrop: #050403;
+  --board-number: #ffb000;
+  --board-marker: #ffb000;
+  --board-marker-text: #090806;
+
+  --font-body: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace;
+  --font-display: var(--font-body);
+  --font-digits: var(--font-body);
+  --glow: 0 0 0.3em rgba(255, 176, 0, 0.55);
+  --seg-glow: drop-shadow(0 0 0.06em rgba(255, 176, 0, 0.7));
+  --seg-off: 0.08;
+  --on-strong: #090806;
+}

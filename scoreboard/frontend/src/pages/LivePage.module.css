@@ -1,0 +1,200 @@
+.page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 1rem;
+}
+
+/* Werkzeugleiste oben rechts, auf Höhe der Kreise (Theme/Status) oben links. */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.iconBtn:not(:disabled):hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.iconBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.iconBtn.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.iconBtn.danger:not(:disabled):hover {
+  background: var(--danger);
+  color: var(--surface);
+}
+
+.badge {
+  font-size: 0.65rem;
+}
+
+.scoreboardWrap {
+  position: relative;
+}
+
+/* Siegerscreen (#42): deckt alles ab (unter Log/Badges), Hintergrund stark abgedunkelt. */
+.winnerScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.winnerCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(100%, 34rem);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.45);
+}
+
+.winnerCard .endedRow {
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+
+/* Zweitrangig: Textknopf unter den Endknöpfen. */
+.correctBtn {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.correctBtn:not(:disabled):hover {
+  color: var(--text);
+}
+
+/* Während der Korrektur: Leiste unten, zurück zum Siegerscreen mit "Fertig". */
+.correctBar {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: 30;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.4);
+  font-size: 0.85rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winnerScreen {
+    animation: none;
+  }
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 3rem 0;
+}
+
+.abortError {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
+.backToMenuBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backToMenuBtn:not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.backToMenuBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.endedRow {
+  text-align: center;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.rematchBtn {
+  background: var(--accent);
+  color: var(--surface);
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rematchBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rematchBtn:not(:disabled):hover {
+  filter: brightness(1.08);
+}
